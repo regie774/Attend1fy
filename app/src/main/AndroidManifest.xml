@@ -8,7 +8,7 @@
         android:allowBackup="true"
         android:label="Attendify"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Attendify">
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:name=".MainActivity"
             android:exported="true"
