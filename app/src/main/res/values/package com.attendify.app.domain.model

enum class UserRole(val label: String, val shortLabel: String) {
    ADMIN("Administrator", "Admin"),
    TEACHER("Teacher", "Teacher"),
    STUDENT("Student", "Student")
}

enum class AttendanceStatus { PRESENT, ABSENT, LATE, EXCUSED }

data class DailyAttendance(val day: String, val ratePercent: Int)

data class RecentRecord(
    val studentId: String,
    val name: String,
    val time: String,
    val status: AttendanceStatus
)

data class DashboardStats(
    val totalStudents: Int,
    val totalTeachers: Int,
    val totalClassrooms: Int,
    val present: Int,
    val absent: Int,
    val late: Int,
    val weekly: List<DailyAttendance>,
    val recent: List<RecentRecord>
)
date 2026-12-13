@@ -1,0 +1,36 @@
+package com.attendify.app.data
+
+import com.attendify.app.domain.model.AttendanceStatus
+import com.attendify.app.domain.model.DailyAttendance
+import com.attendify.app.domain.model.DashboardStats
+import com.attendify.app.domain.model.RecentRecord
+import kotlinx.coroutines.delay
+
+/** DEMO DATA ONLY. Replaced by Room + Supabase in later phases. */
+object DemoDashboardRepository {
+    suspend fun load(): DashboardStats {
+        delay(900)
+        return DashboardStats(
+            totalStudents = 482,
+            totalTeachers = 24,
+            totalClassrooms = 18,
+            present = 421,
+            absent = 38,
+            late = 23,
+            weekly = listOf(
+                DailyAttendance("Mon", 94),
+                DailyAttendance("Tue", 91),
+                DailyAttendance("Wed", 96),
+                DailyAttendance("Thu", 89),
+                DailyAttendance("Fri", 87)
+            ),
+            recent = listOf(
+                RecentRecord("2025-0012", "Maria Santos", "7:42 AM", AttendanceStatus.PRESENT),
+                RecentRecord("2025-0045", "Juan Dela Cruz", "7:44 AM", AttendanceStatus.PRESENT),
+                RecentRecord("2025-0103", "Ana Reyes", "8:12 AM", AttendanceStatus.LATE),
+                RecentRecord("2025-0210", "Carlo Mendoza", "7:50 AM", AttendanceStatus.PRESENT),
+                RecentRecord("2025-0318", "Liza Garcia", "-", AttendanceStatus.EXCUSED)
+            )
+        )
+    }
+}
